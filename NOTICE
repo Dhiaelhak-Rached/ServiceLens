@@ -1,0 +1,41 @@
+Third-Party Notices
+===================
+
+This project vendors the Nmap service-detection probe database in order
+to perform offline service and version detection. The bundled file is
+**not** original to this project; the notice below records its origin
+and license so downstream users can comply with the upstream terms.
+
+The Python source code in this repository is the project's own work and
+is licensed separately (see the project root for the project license).
+
+------------------------------------------------------------------------
+Vendored file: data/nmap-service-probes(.txt)
+Upstream:      Nmap Project — https://nmap.org
+Source URL:    https://svn.nmap.org/nmap/nmap-service-probes
+Copyright:     (C) 1998-2026 by Insecure.Com LLC
+License:       Nmap Public Source License (NPSL)
+License URL:   https://nmap.org/data/LICENSE
+------------------------------------------------------------------------
+
+The probe file's own header carries the canonical statement:
+
+  "This collection of probe data is (C) 1998-2026 by Insecure.Com LLC.
+   It is distributed under the Nmap Public Source License as provided
+   in the LICENSE file of the source distribution or at
+   https://nmap.org/data/LICENSE. Note that this license requires you
+   to license your own work under a compatible open source license. If
+   you wish to embed Nmap technology into proprietary software, we sell
+   alternative licenses (contact sales@insecure.com)."
+
+NOTE ON LICENSE HISTORY
+-----------------------
+Nmap was distributed under GPLv2 prior to its 2020 relicensing to the
+Nmap Public Source License. Because this repository vendors a recent
+copy of nmap-service-probes, the applicable license is NPSL — *not*
+GPLv2. The two licenses are not interchangeable; downstream
+redistribution must follow NPSL terms.
+
+If you need to vendor a historical (pre-2020) GPLv2-era copy of the
+probe file, you must obtain that specific revision from the Nmap source
+tree and update this NOTICE accordingly.

@@ -1,0 +1,16 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(awk '/^[A-Za-z]/ {print $1}' \"C:/Users/rache/Desktop/python-course-assignments/projects/V2 Network Port Scanner/data/nmap-service-probes.txt\")",
+      "Bash(python -m pytest tests/test_parser.py -v --tb=short)",
+      "Bash(python -m pytest tests/test_parser.py --cov=nmap_probes --cov-report=term-missing)",
+      "Bash(pip install *)",
+      "Bash(python *)",
+      "Bash(grep -oE '\\\\$[A-Za-z][A-Za-z0-9_]*' \"C:/Users/rache/Desktop/python-course-assignments/projects/V2 Network Port Scanner/data/nmap-service-probes.txt\")",
+      "Bash(grep -oE '\\\\$P\\\\\\(|\\\\$SUBST\\\\\\(|\\\\$I\\\\\\(' 'C:/Users/rache/Desktop/python-course-assignments/projects/V2 Network Port Scanner/data/nmap-service-probes.txt')",
+      "Bash(grep -E '\\\\$Id|\\\\$Date|\\\\$F\\\\b' 'C:/Users/rache/Desktop/python-course-assignments/projects/V2 Network Port Scanner/data/nmap-service-probes.txt')",
+      "Bash(grep -oE '[pviohd]/[^/]*\\\\$[A-Za-z][^/]*/' \"C:/Users/rache/Desktop/python-course-assignments/projects/V2 Network Port Scanner/data/nmap-service-probes.txt\")",
+      "Bash(grep -oE '[pviohd]/[^/]*\\\\$I\\\\\\([^\\)]*\\\\\\)[^/]*/' 'C:/Users/rache/Desktop/python-course-assignments/projects/V2 Network Port Scanner/data/nmap-service-probes.txt')"
+    ]
+  }
+}

@@ -1,0 +1,25 @@
+# Stage-1 fixture: exercises every supported directive at least once.
+# Keep this file small and readable — it is asserted field-by-field.
+
+Exclude T:9100-9107
+
+##############################NEXT PROBE##############################
+Probe TCP NULL q||
+totalwaitms 6000
+tcpwrappedms 3000
+match ssh m|^SSH-([\d.]+)-OpenSSH_([\w.]+)| p/OpenSSH/ v/$2/ i/protocol $1/ cpe:/a:openbsd:openssh:$2/
+softmatch http m|^HTTP/1\.[01]| p/Generic HTTP server/
+
+##############################NEXT PROBE##############################
+Probe TCP GetRequest q|GET / HTTP/1.0\r\n\r\n|
+rarity 1
+ports 80,8080,8000-8003
+sslports 443,8443
+fallback NULL,GenericLines
+match http m|^HTTP/1\.[01] \d{3}.*\r\nServer: nginx/([\d.]+)\r\n|s p|nginx| v|$1| cpe:/a:nginx:nginx:$1/a
+
+##############################NEXT PROBE##############################
+Probe UDP DNSStatus q|\0\0\x10\0\0\0\0\0\0\0\0\0|
+rarity 9
+ports 53
+match dns m|^.\0\x80| p/dns/ d/server/ o/Unix/ h/example.com/

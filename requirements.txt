@@ -1,0 +1,11 @@
+# Runtime dependencies for the V2 Network Port Scanner.
+# Install with:  pip install -r requirements.txt
+
+# PCRE-compatible regex engine. Required by nmap_probes.matcher because
+# the stdlib `re` module does not support all features used by Nmap's
+# service-detection patterns (named captures, atomic groups, etc.).
+regex>=2024.0.0
+
+# ── Test-only dependencies (not installed by the line above) ───────────
+# pytest>=8.0
+# pytest-cov>=4.0
